@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Story ♡ | For Jaidaa</title>
+  <link rel="stylesheet" href="love.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ff79a6 0%, #f8bbd0 50%, #f3a6c0 100%);
+      color: #4a1535;
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding: 40px 15px 60px;
+    }
+
+    /* عنوان الصفحة */
+    .story-header {
+      text-align: center;
+      margin-bottom: 50px;
+      animation: fadeDown 1s ease;
+      position: relative;
+      z-index: 2;
+    }
+
+    .story-header h1 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 3.3rem;
+      color: #852960;
+      text-shadow: 0 2px 10px rgba(133, 41, 96, 0.15);
+      margin-bottom: 10px;
+    }
+
+    .story-header p {
+      font-size: 1.05rem;
+      color: #6d214f;
+      opacity: 0.9;
+    }
+
+    /* حاوية التايم لاين */
+    .timeline {
+      position: relative;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px 0;
+      z-index: 2;
+    }
+
+    /* الخط الرأسي في النص */
+    .timeline::after {
+      content: '';
+      position: absolute;
+      width: 4px;
+      background: linear-gradient(to bottom, #cf7895, #852960, #cf7895);
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      margin-left: -2px;
+      border-radius: 10px;
+      box-shadow: 0 0 12px rgba(133, 41, 96, 0.3);
+    }
+
+    /* كل محطة في القصة */
+    .timeline-item {
+      padding: 15px 40px;
+      position: relative;
+      width: 50%;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.7s ease-out;
+    }
+
+    .timeline-item.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .timeline-item.left {
+      left: 0;
+    }
+
+    .timeline-item.right {
+      left: 50%;
+    }
+
+    /* كارت الذكرى */
+    .timeline-content {
+      padding: 22px 26px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(8px);
+      border-radius: 18px;
+      border: 2px solid rgba(207, 120, 149, 0.45);
+      box-shadow: 0 10px 25px rgba(133, 41, 96, 0.12);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .timeline-content:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(133, 41, 96, 0.22);
+    }
+
+    .date-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #852960, #cf7895);
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 14px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+      letter-spacing: 0.5px;
+    }
+
+    .timeline-content h3 {
+      color: #852960;
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+    }
+
+    .timeline-content p {
+      font-size: 0.95rem;
+      line-height: 1.65;
+      color: #5a2243;
+    }
+
+    /* أزرار التنقل تحت */
+    .nav-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-top: 55px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .btn-story {
+      text-decoration: none;
+      padding: 13px 28px;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      box-shadow: 0 6px 18px rgba(133, 41, 96, 0.2);
+    }
+
+    .btn-back {
+      background: #ffffff;
+      color: #852960;
+      border: 2px solid #cf7895;
+    }
+
+    .btn-back:hover {
+      background: #ffe6f0;
+      transform: translateY(-3px);
+    }
+
+    .btn-next {
+      background: linear-gradient(135deg, #852960, #cf7895);
+      color: #ffffff;
+    }
+
+    .btn-next:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 10px 24px rgba(133, 41, 96, 0.35);
+    }
+
+    /* أنيميشن */
+    @keyframes pulseHeart {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.18); }
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* تظبيط شاشات الموبايل */
+    @media screen and (max-width: 768px) {
+      .story-header h1 {
+        font-size: 2.5rem;
+      }
+
+      .timeline::after {
+        left: 24px;
+      }
+
+      .timeline-item {
+        width: 100%;
+        padding-left: 60px;
+        padding-right: 15px;
+      }
+
+      .timeline-item.left,
+      .timeline-item.right {
+        left: 0;
+      }
+
+      .timeline-item.left::after,
+      .timeline-item.right::after {
+        left: 6px;
+        right: auto;
+      }
+    }
+    .fall{
+      position:fixed;
+      top:-30px;
+      z-index:0;
+      pointer-events:none;
+      animation: fall linear infinite;
+      font-size:22px;
+    }
+    @keyframes fall{
+      to{ transform: translateY(110vh) rotate(360deg); }
+    }
+
+        /* القلب اللي على الخط */
+    .timeline-item::after {
+      content: '♡';
+      position: absolute;
+      width: 36px;
+      height: 36px;
+      right: -18px;
+      top: 28px;
+      background-color: #852960;
+      color: #fff;
+      border: 3px solid #ffe4ec;
+      border-radius: 50%;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      box-shadow: 0 4px 12px rgba(133, 41, 96, 0.35);
+      animation: pulseHeart 1.8s infinite;
+    }
+
+    .timeline-item.right::after {
+      left: -18px;
+    }
+  </style>
+</head>
+<body>
+  <audio id="mySong" src="habyteK.mp3" loop></audio>
+
+  <header class="story-header">
+    <h1>Our Little Story ♡</h1>
+    <p>Every single moment with you is my favorite chapter, Jaidaa ✨</p>
+  </header>
+
+  <section class="timeline">
+    <!-- المحطة الأولى -->
+    <div class="timeline-item left">
+      <div class="timeline-content">
+        <span class="date-badge">Chapter 01 • The Beginning</span>
+        <h3>The First Spark ✨</h3>
+        <p>
+          The moment we started talking, something just clicked. I didn't know back then that you would become the best part of my every day.
+        </p>
+      </div>
+    </div>
+
+    <!-- المحطة الثانية -->
+    <div class="timeline-item right">
+      <div class="timeline-content">
+        <span class="date-badge">Chapter 02 • Endless Talks</span>
+        <h3>Hours Felt Like Minutes 💬</h3>
+        <p>
+          Every conversation, every laugh, and every little detail about you made me fall a little harder. Talking to you became my favorite routine.
+        </p>
+      </div>
+    </div>
+
+    <!-- المحطة الثالثة -->
+    <div class="timeline-item left">
+      <div class="timeline-content">
+        <span class="date-badge">Chapter 03 • Sweet Memories</span>
+        <h3>My Favorite Person 🌸</h3>
+        <p>
+          Your smile, your voice, and the way you care—everything about you feels like home. Even the simplest moments with you turn into magic.
+        </p>
+      </div>
+    </div>
+
+    <!-- المحطة الرابعة -->
+    <div class="timeline-item right">
+      <div class="timeline-content">
+        <span class="date-badge">Chapter 04 • Forever & Always</span>
+        <h3>Still Writing Our Story ♾️</h3>
+        <p>
+          This is just the beginning for us, Jaidaa. No matter where life takes us, I always want you right beside me. ❤️
+        </p>
+      </div>
+    </div>
+
+       <!-- المحطة الخامسه -->
+    <div class="timeline-item left">
+      <div class="timeline-content">
+        <span class="date-badge">Chapter 04 بَحِبِْك</span>
+        <h3>بحبك اوي اوي اوي اوي والله يا جوووجيي 🥹🥹 </h3>
+        <p>
+          كل حاجه فيكي روعه كل حاجه بتعمليها انا بحبهاانا عايزك تعرفي ي روح قلبي انتي اني هفضل احبك طول عمري ي احلي حاجه حصلتلي في الدنيا دي كلهاا
+          يا رب نفضل دايما مع بعض ومش نبعد عن بعض ابدااا ❤️❤️❤️❤️
+        </p>
+      </div>
+    </div>
+
+           <!-- المحطة السادسه  -->
+    <div class="timeline-item right">
+      <div class="timeline-content">
+        <span class="date-badge">Chapter 06 ❤️❤️انتي اجمل انسانه في الدنياا</span>
+        <h3>هنفضل سوا طول عمرنا ماشي 🥹🫂</h3>
+        <p>
+         اناا عايز اطلب منك طلب ي جوجي 
+         علشان خاطري لشان خاطري مش نبعد عن بعض ابداا علشان انا من غيرك مش هعرف اعيش اقسم بالله 
+        </p>
+      </div>
+    </div>
+
+           <!-- المحطة السابعه -->
+    <div class="timeline-item left">
+      <div class="timeline-content">
+        <span class="date-badge">Chapter 07 انا لسا مزود دي حالا لما زهقتت </span>
+        <h3> </h3>
+        <p>
+         ابوس ايدك مش تجيبي سيره اي حاجه مذكره تاني علشان اقسم بالله انتي مش بتبقي حاسه بالي انا حاسه انا بغير عليكي مووووووووووووت ي جيدا ف ابوس ايدك افهمي الحته دي 🙃😤
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- أزرار التنقل -->
+  <div class="nav-buttons">
+    <a href="letter.html" class="btn-story btn-back">← Back to Letter</a>
+    <a href="surprise.html" class="btn-story btn-back">go to the last page 🥰🥰🥰</a>
+  </div>
+
+  <script>
+    // أنيميشن ظهور الكروت بنعومة مع السكرول
+    const items = document.querySelectorAll('.timeline-item');
+
+    const revealOnScroll = () => {
+      const triggerBottom = window.innerHeight * 0.88;
+      items.forEach(item => {
+        const boxTop = item.getBoundingClientRect().top;
+        if (boxTop < triggerBottom) {
+          item.classList.add('show');
+        }
+      });
+    };
+
+    window.addEventListener('scroll', revealOnScroll);
+    revealOnScroll(); // تشغيل فوري لأول كروت ظاهرة
+
+    // الأغنية habyteK تكمل من love للآخر
+    const song = document.getElementById('mySong');
+    const savedTime = sessionStorage.getItem('songTime');
+    if (savedTime) {
+      song.currentTime = parseFloat(savedTime);
+    }
+    song.play().catch(()=>{});
+    document.addEventListener('click', ()=>{
+      song.play().catch(()=>{});
+    }, {once:true});
+    song.addEventListener('timeupdate', ()=>{
+      sessionStorage.setItem('songTime', song.currentTime);
+    });
+    window.addEventListener('beforeunload', ()=>{
+      sessionStorage.setItem('songTime', song.currentTime);
+    });
+
+    // القلوب في الباك جراوند بس
+    const hearts = ['💗','💖','🌹','♡','💕'];
+    for(let i=0;i<20;i++){
+      let s = document.createElement('div');
+      s.className = 'fall';
+      s.innerText = hearts[Math.floor(Math.random()*hearts.length)];
+      s.style.left = Math.random()*100 + 'vw';
+      s.style.animationDuration = (3 + Math.random()*4) + 's';
+      s.style.animationDelay = (Math.random()*3) + 's';
+      s.style.fontSize = (16 + Math.random()*14) + 'px';
+      s.style.opacity = 0.8;
+      document.body.appendChild(s);
+    }
+  </script>
+</body>
+</html>

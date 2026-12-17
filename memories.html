@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Memories ♡</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ff79a6, #ffe4ec);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #87465f;
+            text-align: center;
+            padding: 40px 20px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+            animation: appear 1.2s ease;
+            position: relative;
+            z-index: 2;
+        }
+
+        .heart {
+            font-size: 55px;
+            animation: beat 1.5s infinite;
+        }
+
+        h1 {
+            font-size: 30px;
+            margin: 20px 0 10px;
+        }
+
+        .subtitle {
+            color: #7a344a;
+            margin-bottom: 30px;
+        }
+        
+        /* كارت الصورة */
+        .photo-card {
+            position: relative;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgb(153, 68, 90);
+            margin-bottom: 30px;
+            display: inline-block;
+        }
+
+        .photo-card img {
+            max-width: 100%;
+            width: 500px;
+            height: 350px;
+            border-radius: 15px;
+            object-fit: cover;
+            border: 4px solid #fff;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .photo-caption {
+            margin-top: 20px;
+            font-size: 16px;
+            color: #98717e;
+        }
+
+        /* كارت مشغل الأغنية */
+        .music-card {
+            position: relative;
+            background: rgba(255, 255, 255, 0.85);
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgb(153, 78, 96);
+            margin: 25px 0;
+        }
+
+        .music-card h3 {
+            margin-bottom: 15px;
+            color: #cf7895;
+        }
+
+        audio {
+            width: 100%;
+            max-width: 400px;
+            outline: none;
+        }
+
+        /* تنسيق الورد الديكور */
+        .rose {
+            position: absolute;
+            font-size: 32px;
+            z-index: 10;
+            pointer-events: none;
+            animation: floatRose 3s ease-in-out infinite;
+        }
+
+        .top-left {
+            top: -15px;
+            left: -15px;
+        }
+
+        .bottom-right {
+            bottom: -15px;
+            right: -15px;
+            animation-delay: 1.5s;
+        }
+
+        /* أزرار التنقل */
+        .btn-group {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 30px;
+            background: #cf7895;
+            color: white;
+            text-decoration: none;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background: #b85d7d;
+            transform: scale(1.05);
+        }
+
+        .btn-secondary {
+            background: #cf7895;
+        }
+
+        .footer {
+            margin-top: 40px;
+            font-size: 13px;
+            color: #b28c99;
+        }
+
+        /* الأنيميشن */
+        @keyframes beat {
+            50% { transform: scale(1.15); }
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes floatRose {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-8px) rotate(12deg);
+            }
+        }
+
+        .fall{
+          position:fixed;
+          top:-30px;
+          z-index:0;
+          pointer-events:none;
+          animation: fall linear infinite;
+          font-size:22px;
+        }
+        @keyframes fall{
+          to{ transform: translateY(110vh) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="heart">♡</div>
+
+    <h1>Beautiful Memories</h1>
+    <p class="subtitle">A special memory & favorite song ♡</p>
+
+    <!-- قسم الصورة -->
+    <div class="photo-card">
+        <span class="rose top-left">🌹</span>
+        <span class="rose bottom-right">🌹</span>
+        <img src="jaydaa.jpg" alt="Jaidaa's Photo">
+        <p class="photo-caption">A moment worth keeping ♡</p>
+    </div>
+
+    <!-- قسم الأغنية -->
+    <div class="music-card">
+        <span class="rose top-left">🌹</span>
+        <span class="rose bottom-right">🌹</span>
+        <h3>🎵 حبيتك</h3>
+        <audio id="mySong" controls loop>
+            <source src="habyteK.mp3" type="audio/mpeg">
+            المتصفح لا يدعم تشغيل الصوت.
+        </audio>
+    </div>
+
+    <!-- الأزرار -->
+    <div class="btn-group">
+        <!-- <a href="story.html" class="btn">Our Story ♡</a> -->
+        <!-- <a href="surprise.html" class="btn">Special Surprise 🎉</a> -->
+        <a href="letter.html" class="btn">A Letter for You 💌</a>
+        <a href="love.html" class="btn btn-secondary">← Back to mainscreen ❤️</a>
+    </div>
+
+    <div class="footer">
+        Made with love ♡
+    </div>
+
+</div>
+
+<script>
+  // الأغنية habyteK - نفس الأغنية اللي بتكمل من love
+  const song = document.getElementById('mySong');
+  const savedTime = sessionStorage.getItem('songTime');
+  if (savedTime) {
+    song.currentTime = parseFloat(savedTime);
+  }
+  song.play().catch(()=>{});
+  document.addEventListener('click', ()=>{
+    song.play().catch(()=>{});
+  }, {once:true});
+  song.addEventListener('timeupdate', ()=>{
+    sessionStorage.setItem('songTime', song.currentTime);
+  });
+  window.addEventListener('beforeunload', ()=>{
+    sessionStorage.setItem('songTime', song.currentTime);
+  });
+
+  // القلوب في الباك جراوند بس
+  const hearts = ['💗','💖','🌹','♡','💕'];
+  for(let i=0;i<20;i++){
+    let s = document.createElement('div');
+    s.className = 'fall';
+    s.innerText = hearts[Math.floor(Math.random()*hearts.length)];
+    s.style.left = Math.random()*100 + 'vw';
+    s.style.animationDuration = (3 + Math.random()*4) + 's';
+    s.style.animationDelay = (Math.random()*3) + 's';
+    s.style.fontSize = (16 + Math.random()*14) + 'px';
+    s.style.opacity = 0.8;
+    document.body.appendChild(s);
+  }
+</script>
+</body>
+</html>
