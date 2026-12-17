@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Letter for Jaidaa ♡</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ff79a6, #ffe4ec);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #87465f;
+            text-align: center;
+            padding: 40px 20px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: auto;
+            animation: appear 1.2s ease;
+            position: relative;
+            z-index: 2;
+        }
+
+        .heart {
+            font-size: 55px;
+            animation: beat 1.5s infinite;
+        }
+
+        h1 {
+            font-size: 32px;
+            margin: 20px 0 10px;
+            color: #87465f;
+        }
+
+        .subtitle {
+            color: #a77b89;
+            margin-bottom: 30px;
+        }
+
+        /* تصميم الجواب الورقي */
+        .letter-card {
+            position: relative;
+            background: #ffffff;
+            padding: 35px 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(217, 154, 170, 0.3);
+            border: 2px dashed #f1b3c4;
+            margin-bottom: 30px;
+            text-align: left;
+            line-height: 1.9;
+        }
+
+        .letter-title {
+            font-size: 22px;
+            color: #cf7895;
+            margin-bottom: 15px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .letter-body {
+            font-size: 16px;
+            color: #733c50;
+            white-space: pre-line;
+        }
+
+        /* الورد الديكور */
+        .rose {
+            position: absolute;
+            font-size: 32px;
+            z-index: 10;
+            pointer-events: none;
+            animation: floatRose 3s ease-in-out infinite;
+        }
+
+        .top-left {
+            top: -15px;
+            left: -15px;
+        }
+
+        .bottom-right {
+            bottom: -15px;
+            right: -15px;
+            animation-delay: 1.5s;
+        }
+
+        /* أزرار التنقل */
+        .btn-group {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 30px;
+            background: #cf7895;
+            color: white;
+            text-decoration: none;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background: #b85d7d;
+            transform: scale(1.05);
+        }
+
+        .btn-secondary {
+            background: #e6a5b8;
+        }
+
+        .footer {
+            margin-top: 40px;
+            font-size: 13px;
+            color: #b28c99;
+        }
+
+        /* الأنيميشن */
+        @keyframes beat {
+            50% { transform: scale(1.15); }
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes floatRose {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-8px) rotate(12deg);
+            }
+        }
+
+        .fall{
+          position:fixed;
+          top:-30px;
+          z-index:0;
+          pointer-events:none;
+          animation: fall linear infinite;
+          font-size:22px;
+        }
+        @keyframes fall{
+          to{ transform: translateY(110vh) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <audio id="mySong" src="habyteK.mp3" loop></audio>
+
+<div class="container">
+
+    <div class="heart">💌</div>
+
+    <h1>A Special Letter</h1>
+    <p class="subtitle">Written just for you, Jaidaa ♡</p>
+
+    <!-- الجواب -->
+    <div class="letter-card">
+        <span class="rose top-left">🌹</span>
+        <span class="rose bottom-right">🌹</span>
+
+        <div class="letter-title">Dear Jaidaa ♡</div>
+
+        <p class="letter-body">
+            I just wanted to take a moment to tell you how much you truly mean to me. 
+
+            From the little details to the biggest moments, having you around makes everything brighter and happier. Your smile, your kindness, and just being yourself makes every day feel so special.
+
+            Thank you for being the amazing person you are. This little world was created with lots of love, just to make you smile today! ♡
+
+            بصي بقا ي بت انتي هنفضل ل بعض طول عمرنا لان انا مش بعرف اعيش من غيرك و انتي كل حاجة حلوة في حياتي و انا بحبك اوي اوي اوي و هفضل احبك طول عمري يا اجمل حاجة حصلتلي في حياتي ♡
+        </p>
+    </div>
+
+    <!-- الأزرار -->
+    <div class="btn-group">
+        <a href="love.html" class="btn btn-secondary">← Back to mainscreen ❤️</a>
+        <!-- <a href="story.html" class="btn">Our Story ♡</a> -->
+        <a href="counter.html" class="btn">how long did we stayed to gather 🥹❤️</a>
+        <!-- <a href="letter.html" class="btn">A Letter for You 💌</a> -->
+    </div>
+
+    <div class="footer">
+        Made with love, always ♡
+    </div>
+
+</div>
+<script>
+  // الأغنية habyteK تكمل من love للآخر
+  const song = document.getElementById('mySong');
+
+  const savedTime = sessionStorage.getItem('songTime');
+  if (savedTime) {
+    song.currentTime = parseFloat(savedTime);
+  }
+
+  song.play().catch(()=>{});
+
+  document.addEventListener('click', ()=>{
+    song.play().catch(()=>{});
+  }, {once:true});
+
+  song.addEventListener('timeupdate', ()=>{
+    sessionStorage.setItem('songTime', song.currentTime);
+  });
+
+  window.addEventListener('beforeunload', ()=>{
+    sessionStorage.setItem('songTime', song.currentTime);
+  });
+
+  // القلوب في الباك جراوند بس
+  const hearts = ['💗','💖','🌹','♡','💕'];
+  for(let i=0;i<20;i++){
+    let s = document.createElement('div');
+    s.className = 'fall';
+    s.innerText = hearts[Math.floor(Math.random()*hearts.length)];
+    s.style.left = Math.random()*100 + 'vw';
+    s.style.animationDuration = (3 + Math.random()*4) + 's';
+    s.style.animationDelay = (Math.random()*3) + 's';
+    s.style.fontSize = (16 + Math.random()*14) + 'px';
+    s.style.opacity = 0.8;
+    document.body.appendChild(s);
+  }
+</script>
+</body>
+</html>

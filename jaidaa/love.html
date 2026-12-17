@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little World for Jaidaa ♡</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    min-height: 100vh;
+    background: linear-gradient(160deg, #ff79a6, #ffffff);
+    font-family: Arial, sans-serif;
+    color: #852960;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+header {
+    padding: 15px;
+    text-align: center;
+}
+.welcome {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 25px;
+    animation: appear 1.5s ease;
+}
+.heart {
+    font-size: 95px;
+    animation: heartbeat 1.5s infinite;
+    padding: 2px;
+}
+h1 {
+    font-size: 35px;
+    margin: 20px 0;
+}
+p {
+    color: #852960;
+    margin: 8px 0;
+}
+.small-text {
+    font-size: 15px;
+    margin-bottom: 20px;
+}
+.start-btn {
+    text-decoration: none;
+    background: #a64e83;
+    color: rgb(255, 255, 255);
+    padding: 16px 30px;
+    border-radius: 30px;
+    transition: 0.3s;
+    display: inline-block;
+    border: none;
+    cursor: pointer;
+    font: inherit;
+}
+.start-btn:hover {
+    background: #d66b91;
+    transform: scale(1.05);
+}
+/* زرار العداد الجديد - نفس ستايل الزرار القديم */
+.counter-btn {
+    background: #a64e83;
+    margin-top: 12px;
+}
+.counter-btn:hover {
+    background: #d66b91;
+    transform: scale(1.05);
+}
+footer {
+    text-align: center;
+    padding: 20px 25px;
+    font-size: 15px;
+}
+@keyframes heartbeat {
+    50% { transform: scale(1.2); }
+}
+@keyframes appear {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.photo-card img {
+    max-width: 100%;
+    width: 320px;
+    height: auto;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+}
+.welcome, header, footer {
+    position: relative;
+    z-index: 2;
+}
+.fall {
+    position: fixed;
+    top: -30px;
+    z-index: 0;
+    pointer-events: none;
+    animation: fall linear infinite;
+}
+@keyframes fall {
+    to { transform: translateY(110vh) rotate(360deg); }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h2> Jaidaa's World ♡</h2>
+</header>
+
+<main class="welcome">
+    <div class="heart">♡</div>
+    <h1>Welcome, Jaidaa!</h1>
+    <p>A little world made especially for you...</p>
+    <p class="small-text">Every little detail has a meaning. ♡</p>
+
+    <button class="start-btn" onclick="window.location.href='messages.html'">
+       let see your gift my love ♡
+    </button>
+
+
+</main>
+
+<footer>
+    Made with love ♡
+</footer>
+
+<script>
+function showMessage() {
+    const message = document.getElementById("message");
+    if (message) {
+        message.innerHTML = "Jaidaa, you make ordinary days feel special! ♡";
+        message.style.animation = "appear 1s ease";
+    }
+}
+
+// ملف تشغيل الصوت المستمر عبر الصفحات
+const AUDIO_SRC = "habyteK.mp3";
+if (!window.bgAudio) {
+  window.bgAudio = new Audio(AUDIO_SRC);
+  window.bgAudio.loop = true;
+}
+const savedTime = sessionStorage.getItem("songTime");
+if (savedTime) {
+  window.bgAudio.currentTime = parseFloat(savedTime);
+}
+window.bgAudio.play().catch(() => {
+  console.log("Waiting for user interaction...");
+});
+document.addEventListener('click', () => {
+  window.bgAudio.play().catch(()=>{});
+}, {once:true});
+setInterval(() => {
+  if (window.bgAudio && !window.bgAudio.paused) {
+    sessionStorage.setItem("songTime", window.bgAudio.currentTime);
+  }
+}, 500);
+
+// القلوب في الباك جراوند بس
+const hearts = ['💗','💖','🌹','♡','💕'];
+for(let i=0;i<20;i++){
+  let s = document.createElement('div');
+  s.className = 'fall';
+  s.innerText = hearts[Math.floor(Math.random()*hearts.length)];
+  s.style.left = Math.random()*100 + 'vw';
+  s.style.animationDuration = (3 + Math.random()*4) + 's';
+  s.style.animationDelay = (Math.random()*3) + 's';
+  s.style.fontSize = (16 + Math.random()*14) + 'px';
+  s.style.opacity = 0.8;
+  document.body.appendChild(s);
+}
+</script>
+</body>
+</html>

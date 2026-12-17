@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Special Place for Jaidaa ♡</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ff79a6, #ffe4ec);
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+    .login-box {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 35px 25px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(133, 41, 96, 0.15);
+      text-align: center;
+      max-width: 380px;
+      width: 100%;
+      position:relative; z-index:2;
+    }
+    .login-box h2 { color: #852960; margin-bottom: 15px; }
+    .login-box p { color: #87465f; font-size: 0.95rem; margin-bottom: 20px; }
+    .login-box input {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #cf7895;
+      border-radius: 10px;
+      text-align: center;
+      font-size: 1rem;
+      outline: none;
+      margin-bottom: 15px;
+      color: #852960;
+    }
+    .login-box button {
+      background: #852960;
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 25px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+      font-weight: bold;
+    }
+    .login-box button:hover { background: #cf7895; transform: scale(1.05); }
+    #error-msg { color: #d9534f; margin-top: 12px; font-size: 0.85rem; display: none; }
+    .fall{
+      position:fixed; top:-30px; z-index:0; pointer-events:none;
+      animation: fall linear infinite; font-size:22px;
+    }
+    @keyframes fall{ to{ transform: translateY(110vh) rotate(360deg); } }
+  </style>
+</head>
+<body>
+
+  <div class="login-box">
+    <h2>أهلاً بيكي يا جوجي🫣🫶 ♡</h2>
+    <p>اكتبي تاريخ اليوم اللي عرفنا فيه بعض عشان تفتحي السر 🔑✨</p>
+    
+    <input type="text" id="passwordInput" placeholder="اول يوم بعتلك فيه رسالة ♡" />
+    <button onclick="checkPassword()">دخول ♡</button>
+    
+    <p id="error-msg">فكري كويس يا جوجي.. التاريخ مش صح 🥺❤️</p>
+  </div>
+
+  <script>
+    function checkPassword() {
+      const userInput = document.getElementById("passwordInput").value.trim();
+      const errorMsg = document.getElementById("error-msg");
+
+      // بيقبل 23/7/2024 و 23/07/2024 و 23-7-2024
+      const clean = userInput.replace(/-/g, '/').replace(/\/0/g, '/');
+      
+      if (clean === '23/7/2024') {
+        // تصفير الأغنية عشان تبدأ من الأول في love.html
+        sessionStorage.setItem('songTime', '25');
+        sessionStorage.setItem('playMusic', 'yes');
+        window.location.href = "love.html";
+      } else {
+        errorMsg.style.display = "block";
+      }
+    }
+
+    // القلوب الطايرة في صفحة الدخول كمان
+    const hearts = ['💗','💖','🌹','♡','💕'];
+    for(let i=0;i<20;i++){
+      let s = document.createElement('div');
+      s.className = 'fall';
+      s.innerText = hearts[Math.floor(Math.random()*hearts.length)];
+      s.style.left = Math.random()*100 + 'vw';
+      s.style.animationDuration = (3 + Math.random()*4) + 's';
+      s.style.animationDelay = (Math.random()*3) + 's';
+      s.style.fontSize = (16 + Math.random()*14) + 'px';
+      s.style.opacity = 0.8;
+      document.body.appendChild(s);
+    }
+  </script>
+
+</body>
+</html>

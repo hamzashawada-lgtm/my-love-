@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Little Messages for Jaidaa ♡</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ff79a6, #ffe4ec);
+            font-family: 'Segoe UI', sans-serif;
+            color: #87465f;
+            text-align: center;
+            padding: 45px 20px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+            animation: appear 1.2s ease;
+            position: relative;
+            z-index: 2;
+        }
+
+        h1 {
+            font-size: 32px;
+            margin: 25px 0 12px;
+        }
+
+        .subtitle {
+            color: #a77b89;
+            margin-bottom: 35px;
+        }
+
+        .heart {
+            font-size: 55px;
+            animation: beat 1.5s infinite;
+        }
+
+        .message {
+            background: rgba(255, 255, 255, 0.85);
+            padding: 25px;
+            margin: 18px 0;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px #d99aaa30;
+            transition: 0.3s;
+        }
+
+        .message:hover {
+            transform: translateY(-5px);
+        }
+
+        .message h2 {
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .message p {
+            line-height: 1.8;
+            color: #98717e;
+        }
+
+        .buttons {
+            margin-top: 25px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .next, .btn-secondary {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+
+        .next {
+            background: #cf7895;
+            color: white;
+        }
+
+        .next:hover {
+            background: #b85d7d;
+            transform: scale(1.05);
+        }
+
+        .btn-secondary {
+            background: #ffffff;
+            color: #87465f;
+            border: 2px solid #cf7895;
+        }
+
+        .btn-secondary:hover {
+            background: #ffe4ec;
+            transform: scale(1.05);
+        }
+
+        .footer {
+            margin-top: 45px;
+            font-size: 13px;
+            color: #b28c99;
+        }
+
+        @keyframes beat {
+            50% { transform: scale(1.15); }
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fall{
+          position:fixed;
+          top:-30px;
+          z-index:0;
+          pointer-events:none;
+          animation: fall linear infinite;
+          font-size:22px;
+        }
+        @keyframes fall{
+          to{ transform: translateY(110vh) rotate(360deg); }
+        }
+    </style>
+</head>
+
+<body>
+    <audio id="mySong" src="habyteK.mp3" loop></audio>
+
+    <div class="container">
+
+        <div class="heart">♡</div>
+
+        <h1>A Few Words for You, Jaidaa</h1>
+
+        <p class="subtitle">
+            Some things deserve to be said...
+        </p>
+
+        <div class="message">
+            <h2>♡ You Are Special</h2>
+            <p>
+                You're one of a kind people that
+                make ordinary days feel special.
+            </p>
+        </div>
+
+        <div class="message">
+            <h2>♡ A Little Reminder</h2>
+            <p>
+                Never forget how amazing you are
+                and how much you deserve happiness.
+            </p>
+        </div>
+
+        <div class="message">
+            <h2>♡ One More Thing</h2>
+            <p>
+                I'm really glad our paths crossed.
+                Here's to more beautiful memories!
+            </p>
+        </div>
+
+        <div class="buttons">
+            <a href="memories.html" class="next"> Let's See Our Memories ♡ </a>
+            <!--<a href="story.html" class="btn-secondary">← our story ❤️</a>-->
+        </div>
+        
+        <div class="footer">
+            Made with love, just for Jaidaa ♡
+        </div>
+
+    </div>
+
+    <script>
+  // الأغنية habyteK تكمل من love للآخر
+  const song = document.getElementById('mySong');
+  const savedTime = sessionStorage.getItem('songTime');
+  if (savedTime) {
+    song.currentTime = parseFloat(savedTime);
+  }
+  song.play().catch(()=>{});
+  document.addEventListener('click', ()=>{
+    song.play().catch(()=>{});
+  }, {once:true});
+  song.addEventListener('timeupdate', ()=>{
+    sessionStorage.setItem('songTime', song.currentTime);
+  });
+  window.addEventListener('beforeunload', ()=>{
+    sessionStorage.setItem('songTime', song.currentTime);
+  });
+
+  // القلوب في الباك جراوند بس
+  const hearts = ['💗','💖','🌹','♡','💕'];
+  for(let i=0;i<20;i++){
+    let s = document.createElement('div');
+    s.className = 'fall';
+    s.innerText = hearts[Math.floor(Math.random()*hearts.length)];
+    s.style.left = Math.random()*100 + 'vw';
+    s.style.animationDuration = (3 + Math.random()*4) + 's';
+    s.style.animationDelay = (Math.random()*3) + 's';
+    s.style.fontSize = (16 + Math.random()*14) + 'px';
+    s.style.opacity = 0.8;
+    document.body.appendChild(s);
+  }
+</script>
+</body>
+</html>
